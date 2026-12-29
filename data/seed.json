@@ -1,0 +1,76 @@
+{
+  "points": [
+    {
+      "id": "r1",
+      "name": "Library refill fountain",
+      "building": "Library",
+      "floor": "2nd floor, east stacks",
+      "status": "working",
+      "hours": "08:00–20:00",
+      "x": 36,
+      "y": 40,
+      "note": "Bottle filler plus fountain. Cups are not provided.",
+      "updated": "2026-12-18"
+    },
+    {
+      "id": "r2",
+      "name": "Science Block cooler",
+      "building": "Science Block",
+      "floor": "Ground floor lobby",
+      "status": "low",
+      "hours": "07:30–19:00",
+      "x": 72,
+      "y": 36,
+      "note": "Flow is weak after 16:00. Facilities has a ticket open.",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "r3",
+      "name": "Sports hall cooler",
+      "building": "Sports Hall",
+      "floor": "Entrance corridor",
+      "status": "out",
+      "hours": "Closed",
+      "x": 86,
+      "y": 68,
+      "note": "Out of order since Monday. Use the cafeteria filler.",
+      "updated": "2026-12-21"
+    },
+    {
+      "id": "r4",
+      "name": "Cafeteria bottle filler",
+      "building": "Cafeteria",
+      "floor": "Near tray return",
+      "status": "working",
+      "hours": "08:00–18:30",
+      "x": 54,
+      "y": 64,
+      "note": "Cold water. Queue forms at lunch.",
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "r5",
+      "name": "Hostel A dispenser",
+      "building": "Hostel A",
+      "floor": "Common room",
+      "status": "working",
+      "hours": "24 hours",
+      "x": 26,
+      "y": 78,
+      "note": "Residents only after 22:00. Visitors use the lobby hours.",
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "r6",
+      "name": "Admin lobby fountain",
+      "building": "Admin Block",
+      "floor": "Main lobby",
+      "status": "low",
+      "hours": "09:00–17:00",
+      "x": 60,
+      "y": 26,
+      "note": "Pressure drops when the lawn sprinklers run.",
+      "updated": "2026-12-23"
+    }
+  ]
+}
