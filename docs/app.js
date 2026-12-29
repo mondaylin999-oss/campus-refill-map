@@ -13,6 +13,11 @@ let selectedId = null;
 let currentPoints = [];
 
 const STATUS_LABEL = { working: "Working", low: "Low flow", out: "Out of order" };
+const EMPTY_DETAIL = `
+  <p class="panel-kicker">Selected point</p>
+  <h2>Refill point</h2>
+  <p>Click a marker or a list item.</p>
+`;
 
 async function loadPoints() {
   const params = new URLSearchParams();
@@ -24,10 +29,22 @@ async function loadPoints() {
   currentPoints = data.points;
   fillBuildings(data.buildings);
   statsEl.innerHTML = `
-    <span class="stat">${data.counts.working} working</span>
-    <span class="stat">${data.counts.low} low flow</span>
-    <span class="stat">${data.counts.out} out of order</span>
-    <span class="stat">${data.points.length} shown of ${data.total}</span>
+    <article class="stat stat-working">
+      <span class="stat-value">${data.counts.working}</span>
+      <span class="stat-label">Working</span>
+    </article>
+    <article class="stat stat-low">
+      <span class="stat-value">${data.counts.low}</span>
+      <span class="stat-label">Low flow</span>
+    </article>
+    <article class="stat stat-out">
+      <span class="stat-value">${data.counts.out}</span>
+      <span class="stat-label">Out of order</span>
+    </article>
+    <article class="stat stat-shown">
+      <span class="stat-value">${data.points.length}</span>
+      <span class="stat-label">Shown of ${data.total}</span>
+    </article>
   `;
   drawMarkers(data.points);
   renderList(data.points);
@@ -49,8 +66,8 @@ function drawMarkers(points) {
     const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     circle.setAttribute("cx", point.x);
     circle.setAttribute("cy", point.y);
-    circle.setAttribute("r", "2.4");
-    circle.setAttribute("class", "marker " + point.status);
+    circle.setAttribute("r", point.id === selectedId ? "3.1" : "2.5");
+    circle.setAttribute("class", "marker " + point.status + (point.id === selectedId ? " selected" : ""));
     circle.setAttribute("data-id", point.id);
     circle.addEventListener("click", () => showPoint(point));
     mapEl.appendChild(circle);
@@ -60,14 +77,20 @@ function drawMarkers(points) {
 function renderList(points) {
   listEl.innerHTML = "";
   if (!points.length) {
-    listEl.innerHTML = `<p class="meta">No refill points match those filters.</p>`;
+    listEl.innerHTML = `<p class="empty-state">No refill points match those filters.</p>`;
     return;
   }
   for (const point of points) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "card" + (point.id === selectedId ? " active" : "");
-    btn.innerHTML = `<strong>${escapeHtml(point.name)}</strong><p class="meta">${escapeHtml(point.building)} · <span class="status-${point.status}">${STATUS_LABEL[point.status]}</span></p>`;
+    btn.innerHTML = `
+      <span class="card-top">
+        <strong>${escapeHtml(point.name)}</strong>
+        <span class="pill status-${point.status}">${STATUS_LABEL[point.status]}</span>
+      </span>
+      <p class="meta">${escapeHtml(point.building)} · ${escapeHtml(point.floor)}</p>
+    `;
     btn.addEventListener("click", () => showPoint(point));
     listEl.appendChild(btn);
   }
@@ -76,13 +99,19 @@ function renderList(points) {
 function showPoint(point) {
   selectedId = point.id;
   detailEl.innerHTML = `
+    <p class="panel-kicker">Selected point</p>
     <h2>${escapeHtml(point.name)}</h2>
-    <p class="status-${point.status}">${STATUS_LABEL[point.status]}</p>
-    <p>${escapeHtml(point.building)} · ${escapeHtml(point.floor)}</p>
-    <p class="meta">Hours: ${escapeHtml(point.hours)} · Updated ${escapeHtml(point.updated)}</p>
-    <p>${escapeHtml(point.note)}</p>
+    <p class="pill status-${point.status}">${STATUS_LABEL[point.status]}</p>
+    <dl class="detail-grid">
+      <div><dt>Building</dt><dd>${escapeHtml(point.building)}</dd></div>
+      <div><dt>Location</dt><dd>${escapeHtml(point.floor)}</dd></div>
+      <div><dt>Hours</dt><dd>${escapeHtml(point.hours)}</dd></div>
+      <div><dt>Updated</dt><dd>${escapeHtml(point.updated)}</dd></div>
+    </dl>
+    <p class="note">${escapeHtml(point.note)}</p>
   `;
   formEl.status.value = point.status;
+  drawMarkers(currentPoints);
   renderList(currentPoints);
 }
 
@@ -113,7 +142,10 @@ resetBtn.addEventListener("click", async () => {
   selectedId = null;
   formMsg.textContent = "";
   formEl.reset();
-  detailEl.innerHTML = `<h2>Refill point</h2><p>Click a marker or a list item.</p>`;
+  searchEl.value = "";
+  statusEl.value = "";
+  buildingEl.value = "";
+  detailEl.innerHTML = EMPTY_DETAIL;
   await loadPoints();
 });
 
@@ -129,4 +161,9 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-loadPoints();
+async function boot() {
+  if (globalThis.__staticReady) await globalThis.__staticReady;
+  await loadPoints();
+}
+
+boot();
