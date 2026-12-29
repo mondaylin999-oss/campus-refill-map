@@ -1,0 +1,16 @@
+{
+  "name": "campus-refill-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Campus water refill points and status. Nurn 2026 prototype.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}
