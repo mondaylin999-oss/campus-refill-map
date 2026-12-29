@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Campus Refill Map — idea brief</title>
+    <style>
+      @page { size: A4; margin: 18mm; }
+      body { font-family: "Liberation Serif", Georgia, serif; color: #163044; line-height: 1.45; }
+      h1 { font-size: 28px; margin: 0 0 6px; }
+      h2 { font-size: 16px; margin: 18px 0 6px; color: #0b5f8a; }
+      p, li { font-size: 12.5px; }
+      .kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; color: #0b5f8a; font-family: "Liberation Sans", sans-serif; }
+      .box { border: 1px solid #c5d7e4; padding: 10px 12px; background: #f4f9fc; }
+    </style>
+  </head>
+  <body>
+    <p class="kicker">Nurn 2026 · Stage 2 idea document · local prototype pack, not a submission</p>
+    <h1>Campus Refill Map</h1>
+    <p>Water refill points and status for a college campus.</p>
+
+    <h2>Problem statement</h2>
+    <p>Students waste time walking between buildings looking for drinking water. Some coolers are dry, slow, or closed, and that status lives in word of mouth or a facilities log that students never see. On a hot afternoon a student may try two dead fountains before finding a working bottle filler.</p>
+
+    <h2>Who faces it</h2>
+    <p>College students, especially those who carry refillable bottles between lectures, labs, hostels, and sports practice. Facilities staff also need a simple picture of which points students are reporting as weak or out of order.</p>
+
+    <h2>Proposed solution</h2>
+    <p>Campus Refill Map is a small web board of campus refill points. Each point shows building, floor, hours, and status: working, low flow, or out of order. A schematic campus map makes the nearest option obvious. Students can filter by status or building and report a change when a cooler fails.</p>
+
+    <h2>Innovation</h2>
+    <p>The useful part is live status on a map students already understand, not a new sensor network. The prototype starts with seeded campus data so a reviewer can try search, filters, and a status report with no hardware and no paid API.</p>
+
+    <h2>Technical approach</h2>
+    <ul>
+      <li>Node.js and Express serve a static frontend and a JSON API.</li>
+      <li>Seeded refill points live in <code>data/seed.json</code>.</li>
+      <li>The map is an SVG of campus buildings with clickable markers.</li>
+      <li>Status reports update a local <code>data/store.json</code> file.</li>
+      <li>The app runs on http://localhost:3104 after <code>npm install</code> and <code>npm start</code>.</li>
+    </ul>
+
+    <h2>What the prototype already does</h2>
+    <ul>
+      <li>Lists six refill points across library, science, sports, cafeteria, hostel, and admin buildings.</li>
+      <li>Filters by working, low flow, or out of order.</li>
+      <li>Opens a point for hours and notes.</li>
+      <li>Accepts a status report and refreshes the map.</li>
+    </ul>
+
+    <h2>Limits</h2>
+    <div class="box">
+      This is a campus-scale prototype with demo data. It does not connect to facilities work orders, sensors, or a live campus directory. A later build could add those feeds after the idea round.
+    </div>
+  </body>
+</html>

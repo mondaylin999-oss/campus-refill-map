@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus Refill Map</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="kicker">Nurn 2026 prototype · idea brief in docs/</p>
+        <h1>Campus Refill Map</h1>
+        <p class="lede">Find a working bottle filler before you cross campus. Status is working, low flow, or out of order.</p>
+      </div>
+      <button type="button" id="resetBtn" class="ghost">Reset demo data</button>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="toolbar">
+      <label>Search <input id="search" type="search" placeholder="Library, hostel, cooler" /></label>
+      <label>Status
+        <select id="status">
+          <option value="">All statuses</option>
+          <option value="working">Working</option>
+          <option value="low">Low flow</option>
+          <option value="out">Out of order</option>
+        </select>
+      </label>
+      <label>Building
+        <select id="building"><option value="">All buildings</option></select>
+      </label>
+    </section>
+
+    <main class="layout">
+      <section class="map-wrap">
+        <h2>Campus map</h2>
+        <svg id="map" viewBox="0 0 100 90" role="img" aria-label="Schematic campus map with refill points">
+          <rect x="4" y="8" width="92" height="76" rx="3" class="ground" />
+          <rect x="40" y="12" width="22" height="12" class="bldg" /><text x="51" y="19">Admin</text>
+          <rect x="18" y="26" width="22" height="16" class="bldg" /><text x="29" y="35">Library</text>
+          <rect x="54" y="22" width="22" height="16" class="bldg" /><text x="65" y="31">Science</text>
+          <rect x="36" y="50" width="22" height="16" class="bldg" /><text x="47" y="59">Cafeteria</text>
+          <rect x="68" y="54" width="22" height="16" class="bldg" /><text x="79" y="63">Sports</text>
+          <rect x="8" y="64" width="22" height="16" class="bldg" /><text x="19" y="73">Hostel A</text>
+        </svg>
+        <p class="legend"><span class="dot working"></span> Working <span class="dot low"></span> Low flow <span class="dot out"></span> Out of order</p>
+      </section>
+      <aside>
+        <article id="detail" class="panel">
+          <h2>Refill point</h2>
+          <p>Click a marker or a list item.</p>
+        </article>
+        <form id="reportForm" class="panel">
+          <h2>Report status</h2>
+          <label>Status
+            <select name="status">
+              <option value="working">Working</option>
+              <option value="low">Low flow</option>
+              <option value="out">Out of order</option>
+            </select>
+          </label>
+          <label>Note <textarea name="note" rows="3" maxlength="240" placeholder="What did you observe?"></textarea></label>
+          <button type="submit">Update selected point</button>
+          <p id="formMsg" class="msg" role="status"></p>
+        </form>
+        <div id="list" class="cards"></div>
+      </aside>
+    </main>
+    <script src="./static-api.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
